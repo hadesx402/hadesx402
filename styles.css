@@ -1,0 +1,241 @@
+:root{
+  --red:#e53935;
+  --bg:#ffffff;
+  --panel:#f7f7f7;
+  --border:#e5e5e5;
+  --text:#111;
+  --muted:#555;
+  --shadow:0 14px 30px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:ui-monospace, monospace;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.app{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+  background:var(--panel);
+  padding:20px;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+}
+.brand{
+  font-weight:900;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.logo{color:var(--red)}
+.nav{
+  margin-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.navItem{
+  text-decoration:none;
+  color:var(--text);
+  padding:12px;
+  border-radius:12px;
+  font-weight:800;
+}
+.navItem.active{
+  background:var(--red);
+  color:#fff;
+}
+.sidebarFooter{
+  margin-top:auto;
+  display:flex;
+  gap:10px;
+}
+.sidebarFooter a{
+  flex:1;
+  text-align:center;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-decoration:none;
+  color:var(--text);
+}
+
+/* Main */
+main{overflow:auto}
+.topbar{
+  display:flex;
+  justify-content:flex-end;
+  padding:16px;
+}
+#connectBtn{
+  background:var(--red);
+  color:#fff;
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:900;
+}
+
+.content{
+  max-width:960px;
+  margin:auto;
+  padding:40px 20px;
+  text-align:center;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.subtitle{color:var(--muted);margin-bottom:30px}
+
+.buttons{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  margin-bottom:30px;
+}
+.primary{
+  background:var(--red);
+  color:#fff;
+  border:none;
+  padding:14px 24px;
+  border-radius:12px;
+  font-weight:900;
+}
+.secondary{
+  background:#fff;
+  border:2px solid var(--red);
+  color:var(--red);
+  padding:14px 24px;
+  border-radius:12px;
+  font-weight:900;
+}
+
+.contract{
+  background:#ffeaea;
+  border:1px solid var(--red);
+  padding:14px;
+  border-radius:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+#search{
+  padding:12px;
+  width:100%;
+  max-width:420px;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+
+#agentGrid{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.agent{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  text-align:left;
+}
+
+/* Docs styling */
+.docsTitle{font-size:48px}
+.docsSubtitle{color:var(--muted);margin-bottom:32px}
+
+.docCard{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+  text-align:left;
+}
+.docCard.accent{
+  border-left:6px solid var(--red);
+  background:#fffafa;
+}
+
+.highlight{color:var(--red);font-weight:900}
+
+.pillRow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.pill{
+  background:#ffeaea;
+  color:var(--red);
+  padding:6px 12px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.docGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+.featureCard{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+.flowList{padding-left:18px;line-height:1.8}
+
+.warning{
+  margin-top:14px;
+  padding:12px;
+  background:#fff3cd;
+  border-left:6px solid #ff9800;
+  font-weight:800;
+}
+
+.statusCard{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+  text-align:left;
+}
+.statusRow{
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+  padding:6px 0;
+}
+.status{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:13px;
+}
+.status.live{background:#e8f5e9;color:#2e7d32}
+.status.draft{background:#fff8e1;color:#f57c00}
+.status.planned{background:#e3f2fd;color:#1565c0}
+
+.roadmap{padding-left:18px;line-height:1.8}
+
+.securityCard{
+  background:#fff;
+  border:2px solid var(--red);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  text-align:left;
+}

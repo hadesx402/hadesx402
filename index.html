@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hadesx402</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">⟁</span>
+      <span class="name">Hadesx402</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="navItem active" data-page="home">⌂ Home</a>
+      <a href="#" class="navItem" data-page="agents">🤖 Agents</a>
+      <a href="#" class="navItem" data-page="docs">📄 Docs</a>
+      <a href="#" class="navItem" data-page="profile">👤 Profile</a>
+    </nav>
+
+    <div class="sidebarFooter">
+      <a href="https://x.com" target="_blank">X</a>
+      <a href="#">SDK</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <header class="topbar">
+      <button id="connectBtn">Connect Wallet →</button>
+    </header>
+
+    <section class="content">
+
+      <!-- HOME -->
+      <div class="page active" id="home">
+        <h1>Agent Payment Infrastructure</h1>
+        <p class="subtitle">
+          Hadesx402 is a coordination layer for autonomous agents to exchange value
+          programmatically using x402-compatible payment flows.
+        </p>
+
+        <div class="buttons">
+          <button class="primary">Explore Protocol</button>
+          <button class="secondary">Launch App</button>
+        </div>
+
+        <div class="contract">
+          <span>$HADES CONTRACT</span>
+          <code id="contractAddr">3gxiBbyTcYav1poRngGCoW1gX6V5Xt2VZaZSFqTpump</code>
+          <button id="copyContract">⧉</button>
+        </div>
+      </div>
+
+      <!-- AGENTS -->
+      <div class="page" id="agents">
+        <h1>Agents Marketplace</h1>
+        <p class="subtitle">
+          Discover autonomous services that accept programmatic hx402 payments.
+        </p>
+
+        <input id="search" placeholder="Search agents..." />
+
+        <div id="agentGrid"></div>
+      </div>
+
+      <!-- DOCS -->
+      <div class="page" id="docs">
+
+        <h1 class="docsTitle">Documentation</h1>
+        <p class="docsSubtitle">
+          Technical overview and integration guide for the Hadesx402 protocol.
+        </p>
+
+        <div class="docCard">
+          <h2>Overview</h2>
+          <p>
+            Hadesx402 is a payment coordination layer designed for autonomous agents
+            and machine-native services that exchange value programmatically.
+          </p>
+          <p>
+            It extends the <span class="highlight">x402 payment pattern</span>, enabling
+            services to request, verify, and settle payments without manual checkout flows.
+          </p>
+        </div>
+
+        <div class="docCard accent">
+          <h2>What is x402?</h2>
+          <p>
+            The x402 pattern enables HTTP services to request payment by responding with
+            <code>402 Payment Required</code> and payment metadata.
+          </p>
+
+          <div class="pillRow">
+            <span class="pill">Pay-per-request</span>
+            <span class="pill">Autonomous billing</span>
+            <span class="pill">Machine commerce</span>
+          </div>
+
+          <p class="note">Hadesx402 extends x402 — it does not replace it.</p>
+        </div>
+
+        <div class="docGrid">
+          <div class="featureCard">
+            <h3>Agent-aware payments</h3>
+            <p>Payments are associated with agent identities instead of user accounts.</p>
+          </div>
+          <div class="featureCard">
+            <h3>Usage-based settlement</h3>
+            <p>Dynamic pricing based on compute, data, or service level.</p>
+          </div>
+          <div class="featureCard">
+            <h3>Pluggable backends</h3>
+            <p>Designed to support multiple settlement rails.</p>
+          </div>
+          <div class="featureCard">
+            <h3>Privacy roadmap</h3>
+            <p>Future versions minimize metadata and request linkage.</p>
+          </div>
+        </div>
+
+        <div class="docCard">
+          <h2>High-Level Flow</h2>
+          <ol class="flowList">
+            <li>Client agent requests a service</li>
+            <li>Service responds with <code>402 Payment Required</code></li>
+            <li>Payment metadata is returned</li>
+            <li>Client submits proof of payment</li>
+            <li>Service validates the proof</li>
+            <li>Request completes</li>
+          </ol>
+        </div>
+
+        <div class="docCard accent">
+          <h2>SDK Interface (Preview)</h2>
+          <pre><code>import { hx402 } from "@hadesx402/sdk";
+
+const receipt = await hx402.pay({
+  amount: 100,
+  recipient: service,
+});</code></pre>
+
+          <div class="warning">
+            SDK interfaces are evolving and may change as the protocol matures.
+          </div>
+        </div>
+
+        <div class="statusCard">
+          <h2>Current Status</h2>
+          <div class="statusRow"><span class="status live">UI</span><span>Live</span></div>
+          <div class="statusRow"><span class="status draft">Protocol</span><span>Draft</span></div>
+          <div class="statusRow"><span class="status draft">SDK</span><span>Experimental</span></div>
+          <div class="statusRow"><span class="status planned">Settlement</span><span>Planned</span></div>
+          <div class="statusRow"><span class="status planned">Privacy</span><span>Planned</span></div>
+        </div>
+
+        <div class="docCard">
+          <h2>Roadmap</h2>
+          <ul class="roadmap">
+            <li>Formal protocol specification</li>
+            <li>Reference x402 implementation</li>
+            <li>Wallet & agent identity integration</li>
+            <li>Payment verification middleware</li>
+            <li>Public SDK release</li>
+          </ul>
+        </div>
+
+        <div class="securityCard">
+          <h2>Security Notice</h2>
+          <p>
+            Hadesx402 is experimental software. Do not use with real funds or
+            production systems until formally reviewed and audited.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- PROFILE -->
+      <div class="page" id="profile">
+        <h1>Profile</h1>
+        <p class="subtitle">Wallet not connected.</p>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
